@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1ST-KAIZYE | WhatsApp Reaction Channel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Consolas', monospace;
+            background: linear-gradient(135deg, #000000, #1a0000);
+            color: #00ff00;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .glitch {
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            background: #000;
+            border-bottom: 3px solid #ff0000;
+        }
+        
+        .glitch h1 {
+            font-size: 2.5em;
+            color: #ff0000;
+            text-shadow: 2px 2px 0 #00ff00;
+            letter-spacing: 3px;
+        }
+        
+        .glitch::before {
+            content: "1ST-KAIZYE SYSTEM";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            color: #00ff00;
+            z-index: -1;
+            animation: glitch 3s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        .access-gate {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+            padding: 30px;
+            margin: 30px auto;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #ff0000;
+        }
+        
+        .warning {
+            background: #220000;
+            border-left: 5px solid #ff0000;
+            padding: 15px;
+            margin: 20px 0;
+            color: #ff6666;
+        }
+        
+        .tiktok-check {
+            background: #000;
+            padding: 20px;
+            border: 1px solid #00ff00;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .tiktok-check a {
+            color: #00ff00;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #00ff00;
+            transition: 0.3s;
+        }
+        
+        .tiktok-check a:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        
+        .form-container {
+            display: none;
+            background: rgba(0, 20, 0, 0.3);
+            padding: 25px;
+            border: 1px solid #00ff00;
+            margin-top: 20px;
+        }
+        
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            color: #00ff00;
+            border: 1px solid #ff0000;
+            font-family: 'Consolas', monospace;
+        }
+        
+        button {
+            background: #ff0000;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        
+        .result {
+            background: #000;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+            word-wrap: break-word;
+        }
+        
+        .admin-section {
+            background: rgba(255, 0, 0, 0.1);
+            padding: 20px;
+            margin: 30px auto;
+            border: 1px solid #ff0000;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+        }
+        
+        .admin-link {
+            display: inline-block;
+            background: #ff0000;
+            color: #000;
+            padding: 15px 30px;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        
+        .admin-link:hover {
+            background: #00ff00;
+            transform: scale(1.05);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+        
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .type-btn {
+            background: #000;
+            border: 1px solid #ff0000;
+            color: #00ff00;
+            padding: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+        
+        .type-btn:hover, .type-btn.active {
+            background: #ff0000;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="glitch">
+        <h1>1ST-KAIZYE REACTION CHANNEL</h1>
+        <p>WHATSAPP REACTION SYSTEM v2.0</p>
+    </div>
+    
+    <div class="access-gate">
+        <div class="warning">
+            ⚠️ PERINGATAN: Akses hanya untuk yang sudah follow TikTok @kaizye_store
+        </div>
+        
+        <div class="tiktok-check">
+            <h3>VERIFIKASI TIKTOK</h3>
+            <p>Klik link dibawah untuk verifikasi follow:</p>
+            <a href="https://www.tiktok.com/@kaizye_store" target="_blank">
+                TIKTOK @kaizye_store
+            </a>
+            <p>Setelah follow, klik tombol dibawah:</p>
+            <button onclick="grantAccess()">
+                ✅ SUDAH FOLLOW, BERIKAN AKSES
+            </button>
+        </div>
+        
+        <div class="form-container" id="mainForm">
+            <h3>⚠️ REACTION CHANNEL GENERATOR</h3>
+            
+            <div class="warning">
+                Format: https://whatsapp.com/channel/XXXXXXXXXX
+            </div>
+            
+            <input type="text" id="channelLink" placeholder="MASUKKAN LINK CHANNEL WHATSAPP">
+            
+            <h4>PILIH JENIS REACTION:</h4>
+            <div class="type-grid">
+                <div class="type-btn" onclick="selectType('🔥 FIRE')">🔥 FIRE</div>
+                <div class="type-btn" onclick="selectType('👍 LIKE')">👍 LIKE</div>
+                <div class="type-btn" onclick="selectType('❤️ LOVE')">❤️ LOVE</div>
+                <div class="type-btn" onclick="selectType('😂 FUNNY')">😂 FUNNY</div>
+                <div class="type-btn" onclick="selectType('😮 WOW')">😮 WOW</div>
+                <div class="type-btn" onclick="selectType('😢 SAD')">😢 SAD</div>
+                <div class="type-btn" onclick="selectType('😡 ANGRY')">😡 ANGRY</div>
+                <div class="type-btn" onclick="selectType('👎 DISLIKE')">👎 DISLIKE</div>
+            </div>
+            
+            <select id="reactionType" style="display: none;">
+                <option value="🔥 FIRE">🔥 FIRE</option>
+                <option value="👍 LIKE">👍 LIKE</option>
+                <option value="❤️ LOVE">❤️ LOVE</option>
+                <option value="😂 FUNNY">😂 FUNNY</option>
+                <option value="😮 WOW">😮 WOW</option>
+                <option value="😢 SAD">😢 SAD</option>
+                <option value="😡 ANGRY">😡 ANGRY</option>
+                <option value="👎 DISLIKE">👎 DISLIKE</option>
+            </select>
+            
+            <button onclick="generateReaction()">
+                🚀 GENERATE REACTION SCRIPT
+            </button>
+        </div>
+    </div>
+    
+    <div class="access-gate">
+        <div class="result" id="resultBox">
+            <h3>⚡ SCRIPT REACTION TELAH DIGENERATE:</h3>
+            <div id="output"></div>
+            <button onclick="copyScript()" style="margin-top: 15px;">
+                📋 COPY SCRIPT
+            </button>
+        </div>
+    </div>
+    
+    <div class="admin-section">
+        <h3>⚠️ MASALAH ATAU ERROR?</h3>
+        <p>Hubungi admin langsung via WhatsApp:</p>
+        <a href="https://wa.me/6288220455270" class="admin-link" target="_blank">
+            📞 CHAT ADMIN (088220455270)
+        </a>
+        <p style="color: #ff6666; margin-top: 15px;">
+            Sertakan bukti follow TikTok @kaizye_store
+        </p>
+    </div>
+    
+    <div class="footer">
+        <p>1ST-KAIZYE SYSTEM © 2024 | REACTION CHANNEL v2.0 | UNTUK FOLLOWERS @kaizye_store ONLY</p>
+        <p>Tools ini gratis, jangan diperjualbelikan</p>
+    </div>
+
+    <script>
+        let selectedType = "🔥 FIRE";
+        
+        function grantAccess() {
+            document.getElementById("mainForm").style.display = "block";
+            document.querySelector(".tiktok-check").innerHTML = `
+                <h3 style="color:#00ff00;">✅ AKSES DIBERIKAN</h3>
+                <p>Status: Verified Follower @kaizye_store</p>
+                <p style="color:#ff6666;">Akses berlaku 24 jam</p>
+            `;
+        }
+        
+        function selectType(type) {
+            selectedType = type;
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            document.getElementById('reactionType').value = type;
+        }
+        
+        function generateReaction() {
+            const link = document.getElementById('channelLink').value;
+            
+            if(!link.includes('whatsapp.com/channel/')) {
+                alert('ERROR: Link channel tidak valid!');
+                return;
+            }
+            
+            const script = `
+// 1ST-KAIZYE REACTION SCRIPT
+// Generated for: ${link}
+// Reaction Type: ${selectedType}
+// Time: ${new Date().toLocaleString()}
+
+const targetChannel = "${link}";
+const reactionType = "${selectedType.split(' ')[0]}";
+
+// SCRIPT EXECUTION CODE
+console.log("Initializing X-VOID Reaction...");
+console.log("Target:", targetChannel);
+console.log("Reaction:", reactionType);
+
+// AUTO-REACTION PROTOCOL
+function activateReaction() {
+    // Injection script untuk WhatsApp Channel
+    const injectionCode = \`
+    setInterval(() => {
+        const posts = document.querySelectorAll('[data-post-id]');
+        posts.forEach(post => {
+            const reactBtn = post.querySelector('[aria-label*="React"]');
+            if(reactBtn) {
+                reactBtn.click();
+                setTimeout(() => {
+                    const reactionMenu = document.querySelector('[role="menu"]');
+                    if(reactionMenu) {
+                        const reactions = reactionMenu.querySelectorAll('[role="menuitem"]');
+                        reactions.forEach(r => {
+                            if(r.innerText.includes("\${reactionType}")) {
+                                r.click();
+                                console.log("Reaction applied: \${reactionType}");
+                            }
+                        });
+                    }
+                }, 500);
+            }
+        });
+    }, 3000);
+    \`;
+    
+    return injectionCode;
+}
+
+// COPY KODE DI BAWAH INI KE BROWSER CONSOLE
+const finalScript = activateReaction();
+console.log(finalScript);
+alert("Script generated! Check console for injection code.");
+            `;
+            
+            document.getElementById('output').textContent = script;
+            document.getElementById('resultBox').style.display = 'block';
+            
+            // Auto scroll to result
+            document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function copyScript() {
+            const text = document.getElementById('output').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Script berhasil disalin!');
+            });
+        }
+        
+        // Easter egg
+        console.log(`
+        ╔═══════════════════════════════════╗
+        ║   1ST-KAIZYE REACTION SYSTEM v2.0     ║
+        ║   Access: TikTok @kaizye_store    ║
+        ║   Admin: wa.me/6288220455270      ║
+        ╚═══════════════════════════════════╝
+        `);
+    </script>
+</body>
+</html>
